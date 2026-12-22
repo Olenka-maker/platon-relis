@@ -1,0 +1,657 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #111116;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+/* Навігація */
+
+header {
+    background: #111116;
+    border-bottom: 1px solid #292931;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav {
+    max-width: 1250px;
+    margin: auto;
+    padding: 22px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    color: white;
+    font-size: 26px;
+    font-weight: 900;
+    text-decoration: none;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #b39aff;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav ul a {
+    color: #b8b8c4;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav ul a:hover,
+nav ul a.active {
+    color: #b39aff;
+}
+
+/* Головний банер */
+
+.hero {
+    min-height: 550px;
+    background:
+        linear-gradient(90deg, #111116f2, #11111625),
+        url("https://images.pexels.com/photos/3727148/pexels-photo-3727148.jpeg?auto=compress&cs=tinysrgb&w=1600");
+    background-size: cover;
+    background-position: center;
+    padding: 90px 8%;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: 78px;
+    line-height: 1.05;
+    letter-spacing: -3px;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #b39aff;
+}
+
+.hero p {
+    font-size: 19px;
+    color: #dddce5;
+    max-width: 520px;
+    margin-bottom: 30px;
+}
+
+/* Кнопки */
+
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    background: #b39aff;
+    color: #15111f;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 12px 24px;
+    border-radius: 7px;
+    border: 1px solid #b39aff;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #d1c0ff;
+    transform: translateY(-3px);
+}
+
+.secondary {
+    background: transparent;
+    color: white;
+    border: 1px solid #888892;
+    margin-left: 10px;
+}
+
+.secondary:hover {
+    background: #ffffff15;
+}
+
+/* Основний контент */
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 20px 25px 60px;
+}
+
+.container section {
+    margin-top: 55px;
+    scroll-margin-top: 110px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+}
+
+.section-heading a {
+    text-decoration: none;
+    color: #b39aff;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Картки музичних жанрів */
+
+.genre-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.genre-card {
+    height: 280px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    color: white;
+    text-decoration: none;
+}
+
+.genre-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.genre-card:hover img {
+    transform: scale(1.08);
+}
+
+.genre-name {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(transparent, #000000d9);
+    padding: 50px 20px 20px;
+}
+
+.genre-name h3 {
+    font-size: 27px;
+}
+
+.genre-name p {
+    color: #dddddd;
+    font-size: 14px;
+}
+
+/* Картки плейлистів */
+
+.playlist-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.playlist-card {
+    background: #1d1d26;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #30303a;
+    transition: 0.3s;
+}
+
+.playlist-card:hover {
+    transform: translateY(-6px);
+}
+
+.playlist-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.playlist-content {
+    padding: 25px;
+}
+
+.playlist-content h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.playlist-content p {
+    color: #b8b8c4;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+/* Про нас */
+
+.about {
+    background: #1d1d26;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    padding: 25px;
+}
+
+.about img {
+    width: 45%;
+    height: 330px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.about h2 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.about p {
+    color: #b8b8c4;
+    margin-bottom: 15px;
+}
+
+.about .btn {
+    margin-top: 10px;
+}
+
+/* Банери внутрішніх сторінок */
+
+.page-banner {
+    background: linear-gradient(125deg, #262039, #15151d);
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.page-banner h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+}
+
+.page-banner p {
+    color: #b8b8c4;
+    font-size: 18px;
+}
+
+/* Навігація жанрів */
+
+.genre-navigation {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.genre-navigation a {
+    color: #dddce5;
+    text-decoration: none;
+    background: #262630;
+    padding: 10px 25px;
+    border-radius: 30px;
+    border: 1px solid #373740;
+    transition: 0.3s;
+}
+
+.genre-navigation a:hover {
+    background: #b39aff;
+    color: #111116;
+}
+
+/* Опис жанрів */
+
+.genre-description {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    background: #1d1d26;
+    padding: 30px;
+    border-radius: 14px;
+    border: 1px solid #30303a;
+}
+
+.genre-description img {
+    width: 40%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.genre-description h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.genre-description p {
+    color: #b8b8c4;
+    margin-bottom: 20px;
+}
+
+.genre-description h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.artists {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.artists span {
+    background: #34313f;
+    color: #d1c0ff;
+    font-size: 13px;
+    border-radius: 20px;
+    padding: 7px 15px;
+}
+
+/* Сторінка з плейлистами */
+
+.music-playlist {
+    background: #1d1d26;
+    border: 1px solid #30303a;
+    border-radius: 15px;
+    padding: 30px;
+}
+
+.playlist-header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.playlist-header img {
+    width: 190px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.playlist-header h2 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.playlist-header p {
+    color: #b8b8c4;
+    margin-bottom: 12px;
+}
+
+.playlist-header span {
+    font-size: 14px;
+    color: #b39aff;
+}
+
+/* Треки */
+
+.track-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.track {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 12px;
+    border-top: 1px solid #34343d;
+    transition: 0.2s;
+}
+
+.track:hover {
+    background: #282832;
+    border-radius: 7px;
+}
+
+.track-number {
+    color: #9b99a8;
+    font-size: 14px;
+}
+
+.track-name {
+    flex: 1;
+}
+
+.track-name h3 {
+    font-size: 17px;
+    font-weight: normal;
+}
+
+.track-name p {
+    font-size: 13px;
+    color: #aaaaB8;
+}
+
+.play-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background: #b39aff;
+    color: #111116;
+    text-decoration: none;
+    border-radius: 50%;
+    transition: 0.2s;
+}
+
+.play-btn:hover {
+    background: white;
+    transform: scale(1.1);
+}
+
+/* Підвал */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    padding: 45px 8%;
+    background: #0b0b10;
+    border-top: 1px solid #292931;
+}
+
+footer h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: #9b99a8;
+    font-size: 14px;
+}
+
+footer h3 {
+    font-size: 16px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-links a {
+    color: #9b99a8;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    color: #b39aff;
+}
+
+.copyright {
+    background: #08080c;
+    color: #9b99a8;
+    text-align: center;
+    padding: 15px;
+    font-size: 12px;
+}
+
+/* Адаптація для планшетів */
+
+@media (max-width: 900px) {
+
+    .hero h1 {
+        font-size: 60px;
+    }
+
+    .genre-grid,
+    .playlist-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .genre-description img {
+        height: 270px;
+    }
+
+}
+
+/* Адаптація для телефонів */
+
+@media (max-width: 600px) {
+
+    nav {
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav ul a {
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 55px 20px;
+        min-height: 470px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+        letter-spacing: -1px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .hero .btn {
+        margin: 5px 0;
+    }
+
+    .container {
+        padding: 15px 20px 40px;
+    }
+
+    .genre-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .genre-card {
+        height: 200px;
+    }
+
+    .genre-name h3 {
+        font-size: 20px;
+    }
+
+    .genre-name p {
+        font-size: 11px;
+    }
+
+    .playlist-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+    .about,
+    .genre-description {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .about img,
+    .genre-description img {
+        width: 100%;
+        height: 230px;
+    }
+
+    .page-banner h1 {
+        font-size: 35px;
+    }
+
+    .music-playlist {
+        padding: 20px;
+    }
+
+    .playlist-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .playlist-header img {
+        width: 100%;
+        height: 220px;
+    }
+
+    .playlist-header h2 {
+        font-size: 28px;
+    }
+
+    .track {
+        gap: 12px;
+        padding: 15px 5px;
+    }
+
+    footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+}
